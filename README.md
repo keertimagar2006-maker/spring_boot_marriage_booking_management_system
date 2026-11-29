@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Marriage Hall Booking Management System
 
 A full-stack, enterprise-grade college mini-project built with **Java 17**, **Spring Boot 3**, **Spring Data JPA**, **Hibernate**, **MySQL**, and a responsive **Bootstrap 5 & Vanilla JavaScript** frontend.
@@ -410,3 +411,6 @@ curl -X GET "http://localhost:8080/api/v1/hall-bookings/reports/status?status=CO
 | **Quick Presets** | Click "Next 30 Days" or "500+ Guests" buttons | Table instantly updates via Spring Data derived queries. |
 | **Edit Booking** | Click yellow pencil icon, modify status or rent, click update | Modal prefilled, updates saved to MySQL, table reflects changes. |
 | **Delete Booking** | Click red trash icon, review confirmation modal, click Delete | HTTP 204 received, record removed from database, dashboard counters update. |
+=======
+# spring_boot_marriage_booking_management_system
+>>>>>>> bbd16a02a941a1cc705b5fb1099ee1a060db5608
