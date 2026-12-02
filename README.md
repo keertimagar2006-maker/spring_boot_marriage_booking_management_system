@@ -1,4 +1,4 @@
-<img width="1316" height="686" alt="dashboard" src="https://github.com/user-attachments/assets/7af9ebb2-dcd5-4b23-82a3-000c23e238f4" />
+
 <<<<<<< HEAD
 # Marriage Hall Booking Management System
 
