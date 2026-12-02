@@ -1,3 +1,4 @@
+<img width="1316" height="686" alt="dashboard" src="https://github.com/user-attachments/assets/7af9ebb2-dcd5-4b23-82a3-000c23e238f4" />
 <<<<<<< HEAD
 # Marriage Hall Booking Management System
 
@@ -423,4 +424,8 @@ curl -X GET "http://localhost:8080/api/v1/hall-bookings/reports/status?status=CO
 
 <img width="1916" height="912" alt="API_guide" src="https://github.com/user-attachments/assets/718381aa-f518-427d-9687-edda11635c38" />
 
+<img width="995" height="662" alt="GET" src="https://github.com/user-attachments/assets/c02728b4-05cd-4c7e-8a34-3c3573434f80" />
+<img width="1005" height="915" alt="PUT" src="https://github.com/user-attachments/assets/10794642-9d44-4f87-966e-71898ff63925" />
+
+<img width="1316" height="686" alt="dashboard" src="https://github.com/user-attachments/assets/4a6b0947-7834-47dd-8d2a-f62032ca13f6" />
 
