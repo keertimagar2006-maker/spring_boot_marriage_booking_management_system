@@ -1,0 +1,279 @@
+{
+  "info": {
+    "_postman_id": "c1f7a8b9-4d2e-4b6c-8a1f-9e7d3a2b1c0e",
+    "name": "Marriage Hall Booking Management System API",
+    "description": "Comprehensive Postman Collection for College Mini Project Evaluation. Covers all CRUD, validation, conflict handling, and reporting endpoints.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. CRUD Operations",
+      "item": [
+        {
+          "name": "Add Booking (201 Created)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerName\": \"Vikramaditya Singhania\",\n  \"hallName\": \"Grand Imperial Ballroom\",\n  \"eventDate\": \"2027-01-25\",\n  \"hallCapacity\": 650,\n  \"rentAmount\": 115000.00,\n  \"bookingStatus\": \"CONFIRMED\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/v1/hall-bookings",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "v1", "hall-bookings"]
+            }
+          }
+        },
+        {
+          "name": "Get All Bookings (200 OK)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/v1/hall-bookings",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "v1", "hall-bookings"]
+            }
+          }
+        },
+        {
+          "name": "Get Booking by ID (200 OK)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/v1/hall-bookings/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "v1", "hall-bookings", "1"]
+            }
+          }
+        },
+        {
+          "name": "Update Booking by ID (200 OK)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerName\": \"Rajesh Kumar\",\n  \"hallName\": \"Grand Palace Convention Center\",\n  \"eventDate\": \"2026-12-15\",\n  \"hallCapacity\": 850,\n  \"rentAmount\": 130000.00,\n  \"bookingStatus\": \"CONFIRMED\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/v1/hall-bookings/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "v1", "hall-bookings", "1"]
+            }
+          }
+        },
+        {
+          "name": "Delete Booking by ID (204 No Content)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/v1/hall-bookings/10",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "v1", "hall-bookings", "10"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Business Validations & Conflict Tests",
+      "item": [
+        {
+          "name": "Duplicate Booking Conflict (409 Conflict)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerName\": \"Conflict Tester\",\n  \"hallName\": \"Grand Palace Convention Center\",\n  \"eventDate\": \"2026-12-15\",\n  \"hallCapacity\": 500,\n  \"rentAmount\": 75000.00,\n  \"bookingStatus\": \"CONFIRMED\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/v1/hall-bookings",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "v1", "hall-bookings"]
+            }
+          }
+        },
+        {
+          "name": "Validation Failure - Capacity <= 50 (400 Bad Request)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerName\": \"Invalid Capacity\",\n  \"hallName\": \"Mini Room\",\n  \"eventDate\": \"2027-02-20\",\n  \"hallCapacity\": 40,\n  \"rentAmount\": 50000.00,\n  \"bookingStatus\": \"CONFIRMED\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/v1/hall-bookings",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "v1", "hall-bookings"]
+            }
+          }
+        },
+        {
+          "name": "Validation Failure - Past Event Date (400 Bad Request)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerName\": \"Past Date User\",\n  \"hallName\": \"Royal Banquet\",\n  \"eventDate\": \"2020-01-01\",\n  \"hallCapacity\": 200,\n  \"rentAmount\": 60000.00,\n  \"bookingStatus\": \"CONFIRMED\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/v1/hall-bookings",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "v1", "hall-bookings"]
+            }
+          }
+        },
+        {
+          "name": "Resource Not Found (404 Not Found)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/v1/hall-bookings/9999",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "v1", "hall-bookings", "9999"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Report & Filter Endpoints",
+      "item": [
+        {
+          "name": "Report by Date Range (200 OK)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/v1/hall-bookings/reports/dates?start=2026-12-01&end=2027-02-28",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "v1", "hall-bookings", "reports", "dates"],
+              "query": [
+                { "key": "start", "value": "2026-12-01" },
+                { "key": "end", "value": "2027-02-28" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Report by Minimum Capacity (200 OK)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/v1/hall-bookings/reports/capacity?minCapacity=500",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "v1", "hall-bookings", "reports", "capacity"],
+              "query": [
+                { "key": "minCapacity", "value": "500" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Report by Booking Status (200 OK)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/v1/hall-bookings/reports/status?status=CONFIRMED",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "v1", "hall-bookings", "reports", "status"],
+              "query": [
+                { "key": "status", "value": "CONFIRMED" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Dashboard Summary Statistics (200 OK)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/v1/hall-bookings/reports/summary",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "v1", "hall-bookings", "reports", "summary"]
+            }
+          }
+        },
+        {
+          "name": "Search Bookings Keyword (200 OK)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/v1/hall-bookings/search?keyword=Palace",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "v1", "hall-bookings", "search"],
+              "query": [
+                { "key": "keyword", "value": "Palace" }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
