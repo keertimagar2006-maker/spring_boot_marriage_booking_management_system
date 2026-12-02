@@ -418,3 +418,9 @@ curl -X GET "http://localhost:8080/api/v1/hall-bookings/reports/status?status=CO
 =======
 # spring_boot_marriage_booking_management_system
 >>>>>>> bbd16a02a941a1cc705b5fb1099ee1a060db5608
+
+
+
+<img width="1916" height="912" alt="API_guide" src="https://github.com/user-attachments/assets/718381aa-f518-427d-9687-edda11635c38" />
+
+
