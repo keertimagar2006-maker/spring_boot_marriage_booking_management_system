@@ -340,6 +340,10 @@ Once the server starts on port `8080`, open your web browser:
 - **Web Dashboard:** [http://localhost:8080/](http://localhost:8080/)
 - **REST API Base URL:** [http://localhost:8080/api/v1/hall-bookings](http://localhost:8080/api/v1/hall-bookings)
 
+
+Live Railway Deployment
+Web Dashboard: https://springbootmarriagebookingmanagementsystem-production-94c8e33e.up.railway.app/
+REST API: https://springbootmarriagebookingmanagementsystem-production-94c8e33e.up.railway.app/api/v1/hall-bookings
 ---
 
 ## 11. Testing Instructions
