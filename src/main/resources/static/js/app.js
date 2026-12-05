@@ -72,7 +72,10 @@ document.addEventListener('DOMContentLoaded', () => {
     if (toastEl) toastInstance = new bootstrap.Toast(toastEl, { delay: 4000 });
 
     setupDatePickers();
+<<<<<<< HEAD
     setupCustomerNameValidation();
+=======
+>>>>>>> 182f76f1f22686e8e3fca7fa77cc9da30a7f1576
 
     // Check hash route or default to API guide (matching user's reference view)
     const hash = window.location.hash.replace('#', '');
@@ -326,6 +329,7 @@ async function executeLiveApiRequest() {
 }
 
 // =============================================================================
+<<<<<<< HEAD
 // Customer Name Validation (letters A-Z / a-z only, real-time + paste)
 // =============================================================================
 const NON_LETTER_REGEX = /[^A-Za-z]/g;   // anything that is NOT an English letter
@@ -376,6 +380,8 @@ function setupCustomerNameValidation() {
 }
 
 // =============================================================================
+=======
+>>>>>>> 182f76f1f22686e8e3fca7fa77cc9da30a7f1576
 // Date & CRUD Operations
 // =============================================================================
 function setupDatePickers() {
@@ -882,7 +888,11 @@ function handleAddBookingSubmit(e) {
     }
 
     const payload = {
+<<<<<<< HEAD
         customerName: sanitizeCustomerName(document.getElementById('addCustomerName').value),
+=======
+        customerName: document.getElementById('addCustomerName').value.trim(),
+>>>>>>> 182f76f1f22686e8e3fca7fa77cc9da30a7f1576
         hallName: hallName,
         eventDate: document.getElementById('addEventDate').value,
         hallCapacity: parseInt(document.getElementById('addHallCapacity').value, 10),
@@ -951,7 +961,11 @@ function handleEditBookingSubmit(e) {
 
     const payload = {
         bookingId: parseInt(id, 10),
+<<<<<<< HEAD
         customerName: sanitizeCustomerName(document.getElementById('editCustomerName').value),
+=======
+        customerName: document.getElementById('editCustomerName').value.trim(),
+>>>>>>> 182f76f1f22686e8e3fca7fa77cc9da30a7f1576
         hallName: hallName,
         eventDate: document.getElementById('editEventDate').value,
         hallCapacity: parseInt(document.getElementById('editHallCapacity').value, 10),
@@ -990,4 +1004,8 @@ function escapeHtml(str) {
 
 function escapeJsString(str) {
     return str ? str.replace(/'/g, "\\'") : '';
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> 182f76f1f22686e8e3fca7fa77cc9da30a7f1576
