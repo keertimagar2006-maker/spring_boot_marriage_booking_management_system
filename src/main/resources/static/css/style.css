@@ -1,0 +1,300 @@
+/* ===================================================================
+   Marriage Hall Booking Management System - Custom Reference Styling
+   Matches the college REST API Guide and Bookings Dashboard format
+   =================================================================== */
+
+:root {
+    --bg-body: #f8fafc;
+    --bg-card: #ffffff;
+    --text-main: #0f172a;
+    --text-muted: #64748b;
+    --border-color: #e2e8f0;
+    --border-table: #e5e7eb;
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+    --font-mono: 'Fira Code', SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-body);
+    color: var(--text-main);
+    min-height: 100vh;
+}
+
+/* -------------------------------------------------------------------
+   Top Application Header
+   ------------------------------------------------------------------- */
+.app-header {
+    background: #ffffff;
+    border-bottom: 1px solid var(--border-color);
+    padding: 0.85rem 0;
+}
+
+.brand-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #0f172a;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: -0.5px;
+}
+
+.brand-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    color: #0f172a;
+    line-height: 1.2;
+}
+
+.brand-subtitle {
+    font-size: 0.75rem;
+    letter-spacing: 0.02em;
+}
+
+.tab-nav-link {
+    color: #475569;
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    padding: 0.4rem 0.2rem;
+    position: relative;
+    transition: color 0.2s ease;
+}
+
+.tab-nav-link:hover {
+    color: #0f172a;
+}
+
+.tab-nav-link.active {
+    color: #0f172a;
+    font-weight: 600;
+    border-bottom: 2px solid #0f172a;
+}
+
+/* -------------------------------------------------------------------
+   REST API Guide Section (Matching User Image)
+   ------------------------------------------------------------------- */
+.api-main-title {
+    font-family: var(--font-serif);
+    font-size: 2.75rem;
+    font-weight: 500;
+    letter-spacing: -0.5px;
+    color: #1e293b;
+    margin-bottom: 0.5rem;
+}
+
+.api-main-description {
+    color: #475569;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.code-pill {
+    background-color: #ede9fe;
+    color: #5b21b6;
+    padding: 0.15rem 0.55rem;
+    border-radius: 6px;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+}
+
+.badge-post-sm {
+    background-color: #fae8e0;
+    color: #9a3412;
+    padding: 0.1rem 0.45rem;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 0.8rem;
+}
+
+.badge-get-sm {
+    background-color: #e0f2fe;
+    color: #0369a1;
+    padding: 0.1rem 0.45rem;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 0.8rem;
+}
+
+.badge-put-sm {
+    background-color: #ede9fe;
+    color: #6d28d9;
+    padding: 0.1rem 0.45rem;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 0.8rem;
+}
+
+.badge-delete-sm {
+    background-color: #fee2e2;
+    color: #b91c1c;
+    padding: 0.1rem 0.45rem;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 0.8rem;
+}
+
+/* -------------------------------------------------------------------
+   API Table Card
+   ------------------------------------------------------------------- */
+.api-table-card {
+    background: #ffffff;
+    border: 1px solid var(--border-table) !important;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.api-table {
+    margin-bottom: 0;
+}
+
+.api-table thead th {
+    background-color: #f8fafc;
+    color: #475569;
+    font-weight: 600;
+    font-size: 0.82rem;
+    padding: 0.95rem 1.25rem;
+    border-bottom: 1px solid var(--border-table);
+}
+
+.api-table tbody td {
+    padding: 1rem 1.25rem;
+    font-size: 0.9rem;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.api-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.api-table tbody tr:hover {
+    background-color: #f8fafc;
+}
+
+.api-table code {
+    font-family: var(--font-mono);
+    color: #334155;
+    font-size: 0.88rem;
+    background: transparent;
+}
+
+/* -------------------------------------------------------------------
+   Interactive HTTP Badges / Buttons
+   ------------------------------------------------------------------- */
+.btn-http-badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all 0.15s ease;
+}
+
+.btn-http-badge:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.btn-http-post {
+    background-color: #fae8e0;
+    color: #9a3412;
+    border-color: #fed7aa;
+}
+
+.btn-http-post:hover {
+    background-color: #fed7aa;
+}
+
+.btn-http-get {
+    background-color: #e0f2fe;
+    color: #0369a1;
+    border-color: #bae6fd;
+}
+
+.btn-http-get:hover {
+    background-color: #bae6fd;
+}
+
+.btn-http-put {
+    background-color: #ede9fe;
+    color: #6d28d9;
+    border-color: #ddd6fe;
+}
+
+.btn-http-put:hover {
+    background-color: #ddd6fe;
+}
+
+.btn-http-delete {
+    background-color: #fee2e2;
+    color: #b91c1c;
+    border-color: #fecaca;
+}
+
+.btn-http-delete:hover {
+    background-color: #fecaca;
+}
+
+/* -------------------------------------------------------------------
+   Bookings Management Styling
+   ------------------------------------------------------------------- */
+.stat-card {
+    border-radius: 10px;
+    background: #fff;
+}
+
+.stat-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+}
+
+.stat-value {
+    font-size: 1.6rem;
+    font-weight: 700;
+}
+
+.filter-panel {
+    border-radius: 10px;
+}
+
+#bookingsTable th {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #475569;
+    padding: 0.85rem 1rem;
+}
+
+#bookingsTable td {
+    padding: 0.85rem 1rem;
+    font-size: 0.9rem;
+}
+
+.badge-status-confirmed {
+    background-color: #dcfce7;
+    color: #15803d;
+    border: 1px solid #bbf7d0;
+}
+
+.badge-status-pending {
+    background-color: #fef3c7;
+    color: #b45309;
+    border: 1px solid #fde68a;
+}
+
+.badge-status-cancelled {
+    background-color: #fee2e2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+}
