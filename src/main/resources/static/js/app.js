@@ -7,7 +7,7 @@
 
 const API_BASE_URL = (window.location.protocol === 'file:')
     ? 'http://localhost:8080/api/v1/hall-bookings'
-    : '/api/v1/hall-bookings';
+    : 'https://springbootmarriagebookingmanagementsystem-production-9411fc6a.up.railway.app/api/v1/hall-bookings';
 
 // Fallback preview data (for offline preview)
 const INITIAL_FALLBACK_DATA = [
@@ -23,8 +23,6 @@ const INITIAL_FALLBACK_DATA = [
     { bookingId: 10, customerName: "Divya Nair", hallName: "Lotus Grand Residency Hall", eventDate: "2027-04-20", hallCapacity: 300, rentAmount: 55000.00, bookingStatus: "CANCELLED" }
 ];
 
-<<<<<<< HEAD
-=======
 // Predefined marriage halls with default capacity and rent for auto-suggestion
 const MARRIAGE_HALLS = [
     { name: "Grand Palace Convention Center", capacity: 800, rent: 125000.00 },
@@ -39,7 +37,6 @@ const MARRIAGE_HALLS = [
     { name: "Lotus Grand Residency Hall", capacity: 300, rent: 55000.00 }
 ];
 
->>>>>>> 27be47d282a03cbb245767bb41c633d32def5861
 let currentBookingsCache = [...INITIAL_FALLBACK_DATA];
 let isBackendLive = false;
 
@@ -58,38 +55,31 @@ let searchDebounceTimer = null;
 // Initialization
 // =============================================================================
 document.addEventListener('DOMContentLoaded', () => {
-    // Modals
-    const addModalEl = document.getElementById('addBookingModal');
-    if (addModalEl) addModalInstance = new bootstrap.Modal(addModalEl);
+    // Navigation is set up FIRST so the tabs work even if something below fails
+    setupNavigation();
 
-    const editModalEl = document.getElementById('editBookingModal');
-    if (editModalEl) editModalInstance = new bootstrap.Modal(editModalEl);
+    // Bootstrap components (guarded: if the CDN script is blocked, tabs still work)
+    try {
+        const addModalEl = document.getElementById('addBookingModal');
+        if (addModalEl) addModalInstance = new bootstrap.Modal(addModalEl);
 
-    const deleteModalEl = document.getElementById('deleteBookingModal');
-    if (deleteModalEl) deleteModalInstance = new bootstrap.Modal(deleteModalEl);
+        const editModalEl = document.getElementById('editBookingModal');
+        if (editModalEl) editModalInstance = new bootstrap.Modal(editModalEl);
 
-    const liveApiModalEl = document.getElementById('liveApiModal');
-    if (liveApiModalEl) liveApiModalInstance = new bootstrap.Modal(liveApiModalEl);
+        const deleteModalEl = document.getElementById('deleteBookingModal');
+        if (deleteModalEl) deleteModalInstance = new bootstrap.Modal(deleteModalEl);
 
-    const toastEl = document.getElementById('liveToast');
-    if (toastEl) toastInstance = new bootstrap.Toast(toastEl, { delay: 4000 });
+        const liveApiModalEl = document.getElementById('liveApiModal');
+        if (liveApiModalEl) liveApiModalInstance = new bootstrap.Modal(liveApiModalEl);
+
+        const toastEl = document.getElementById('liveToast');
+        if (toastEl) toastInstance = new bootstrap.Toast(toastEl, { delay: 4000 });
+    } catch (err) {
+        console.error('Bootstrap failed to initialise (check bootstrap.bundle.min.js is loading):', err);
+    }
 
     setupDatePickers();
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
     setupCustomerNameValidation();
-=======
->>>>>>> 182f76f1f22686e8e3fca7fa77cc9da30a7f1576
->>>>>>> 27be47d282a03cbb245767bb41c633d32def5861
-
-    // Check hash route or default to API guide (matching user's reference view)
-    const hash = window.location.hash.replace('#', '');
-    if (hash === 'bookings') {
-        switchTab('bookings');
-    } else {
-        switchTab('api-guide');
-    }
 
     loadBookings();
 });
@@ -98,24 +88,59 @@ document.addEventListener('DOMContentLoaded', () => {
 // Tab Switching (API Guide vs Bookings)
 // =============================================================================
 function switchTab(tab) {
+    const showBookings = (tab === 'bookings');
     const viewApiGuide = document.getElementById('viewApiGuide');
     const viewBookings = document.getElementById('viewBookings');
     const navApi = document.getElementById('navLinkApiGuide');
     const navBookings = document.getElementById('navLinkBookings');
 
-    if (tab === 'bookings') {
-        if (viewApiGuide) viewApiGuide.classList.add('d-none');
-        if (viewBookings) viewBookings.classList.remove('d-none');
-        if (navApi) navApi.classList.remove('active');
-        if (navBookings) navBookings.classList.add('active');
-        window.location.hash = 'bookings';
-    } else {
-        if (viewBookings) viewBookings.classList.add('d-none');
-        if (viewApiGuide) viewApiGuide.classList.remove('d-none');
-        if (navBookings) navBookings.classList.remove('active');
-        if (navApi) navApi.classList.add('active');
-        window.location.hash = 'api-guide';
+    if (viewBookings) viewBookings.classList.toggle('d-none', !showBookings);
+    if (viewApiGuide) viewApiGuide.classList.toggle('d-none', showBookings);
+
+    if (navBookings) {
+        navBookings.classList.toggle('active', showBookings);
+        if (showBookings) navBookings.setAttribute('aria-current', 'page');
+        else navBookings.removeAttribute('aria-current');
     }
+    if (navApi) {
+        navApi.classList.toggle('active', !showBookings);
+        if (!showBookings) navApi.setAttribute('aria-current', 'page');
+        else navApi.removeAttribute('aria-current');
+    }
+
+    const newHash = showBookings ? 'bookings' : 'api-guide';
+    if (window.location.hash !== '#' + newHash) {
+        window.location.hash = newHash;
+    }
+}
+
+// Navigation event listeners (Bookings / API Guide tabs + URL hash / back button)
+function setupNavigation() {
+    const navBookings = document.getElementById('navLinkBookings');
+    const navApi = document.getElementById('navLinkApiGuide');
+
+    if (navBookings) {
+        navBookings.addEventListener('click', (e) => {
+            e.preventDefault();
+            switchTab('bookings');
+        });
+    }
+    if (navApi) {
+        navApi.addEventListener('click', (e) => {
+            e.preventDefault();
+            switchTab('api-guide');
+        });
+    }
+
+    // Browser back/forward buttons or manually edited #hash
+    window.addEventListener('hashchange', () => {
+        const h = window.location.hash.replace('#', '');
+        switchTab(h === 'bookings' ? 'bookings' : 'api-guide');
+    });
+
+    // Show the correct page on first load (default: API guide)
+    const initial = window.location.hash.replace('#', '');
+    switchTab(initial === 'bookings' ? 'bookings' : 'api-guide');
 }
 
 // =============================================================================
@@ -335,9 +360,6 @@ async function executeLiveApiRequest() {
 }
 
 // =============================================================================
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
 // Customer Name Validation (letters A-Z / a-z only, real-time + paste)
 // =============================================================================
 const NON_LETTER_REGEX = /[^A-Za-z]/g;   // anything that is NOT an English letter
@@ -388,9 +410,6 @@ function setupCustomerNameValidation() {
 }
 
 // =============================================================================
-=======
->>>>>>> 182f76f1f22686e8e3fca7fa77cc9da30a7f1576
->>>>>>> 27be47d282a03cbb245767bb41c633d32def5861
 // Date & CRUD Operations
 // =============================================================================
 function setupDatePickers() {
@@ -706,10 +725,6 @@ function handleGlobalSearch(event) {
     }, 300);
 }
 
-<<<<<<< HEAD
-function resetFilters() {
-    document.getElementById('globalSearchInput').value = '';
-=======
 function filterByHall() {
     const hall = document.getElementById('filterHallSelect').value;
     if (!hall) {
@@ -730,7 +745,6 @@ function filterByHall() {
 function resetFilters() {
     document.getElementById('globalSearchInput').value = '';
     if (document.getElementById('filterHallSelect')) document.getElementById('filterHallSelect').value = '';
->>>>>>> 27be47d282a03cbb245767bb41c633d32def5861
     document.getElementById('filterStatusSelect').value = '';
     document.getElementById('filterMinCapacity').value = '';
     document.getElementById('filterStartDate').value = '';
@@ -738,8 +752,6 @@ function resetFilters() {
     loadBookings();
 }
 
-<<<<<<< HEAD
-=======
 // Hall Select Change Handler (Supports Predefined Presets & "Other")
 function handleHallSelectChange(mode) {
     const isAdd = mode === 'add';
@@ -773,7 +785,6 @@ function handleHallSelectChange(mode) {
     }
 }
 
->>>>>>> 27be47d282a03cbb245767bb41c633d32def5861
 // Table rendering
 function renderBookingsTable(bookings) {
     const tbody = document.getElementById('bookingsTableBody');
@@ -869,8 +880,6 @@ function updateSummaryUI(total, confirmed, pending, cancelled) {
 function openAddModal() {
     document.getElementById('addBookingForm').reset();
     document.getElementById('addModalError').classList.add('d-none');
-<<<<<<< HEAD
-=======
 
     // Reset hall dropdown & custom container
     const hallSelect = document.getElementById('addHallSelect');
@@ -883,18 +892,12 @@ function openAddModal() {
         customInput.required = false;
     }
 
->>>>>>> 27be47d282a03cbb245767bb41c633d32def5861
     setupDatePickers();
     if (addModalInstance) addModalInstance.show();
 }
 
 function handleAddBookingSubmit(e) {
     e.preventDefault();
-<<<<<<< HEAD
-    const payload = {
-        customerName: document.getElementById('addCustomerName').value.trim(),
-        hallName: document.getElementById('addHallName').value.trim(),
-=======
 
     const hallSelect = document.getElementById('addHallSelect');
     let hallName = '';
@@ -913,13 +916,8 @@ function handleAddBookingSubmit(e) {
     }
 
     const payload = {
-<<<<<<< HEAD
         customerName: sanitizeCustomerName(document.getElementById('addCustomerName').value),
-=======
-        customerName: document.getElementById('addCustomerName').value.trim(),
->>>>>>> 182f76f1f22686e8e3fca7fa77cc9da30a7f1576
         hallName: hallName,
->>>>>>> 27be47d282a03cbb245767bb41c633d32def5861
         eventDate: document.getElementById('addEventDate').value,
         hallCapacity: parseInt(document.getElementById('addHallCapacity').value, 10),
         rentAmount: parseFloat(document.getElementById('addRentAmount').value),
@@ -933,9 +931,6 @@ async function openEditModal(id) {
     if (!b) return;
     document.getElementById('editBookingId').value = b.bookingId;
     document.getElementById('editCustomerName').value = b.customerName;
-<<<<<<< HEAD
-    document.getElementById('editHallName').value = b.hallName;
-=======
 
     // Set Hall dropdown & "Other" field
     const hallSelect = document.getElementById('editHallSelect');
@@ -960,7 +955,6 @@ async function openEditModal(id) {
         }
     }
 
->>>>>>> 27be47d282a03cbb245767bb41c633d32def5861
     document.getElementById('editEventDate').value = b.eventDate;
     document.getElementById('editHallCapacity').value = b.hallCapacity;
     document.getElementById('editRentAmount').value = b.rentAmount;
@@ -972,12 +966,6 @@ async function openEditModal(id) {
 function handleEditBookingSubmit(e) {
     e.preventDefault();
     const id = document.getElementById('editBookingId').value;
-<<<<<<< HEAD
-    const payload = {
-        bookingId: parseInt(id, 10),
-        customerName: document.getElementById('editCustomerName').value.trim(),
-        hallName: document.getElementById('editHallName').value.trim(),
-=======
 
     const hallSelect = document.getElementById('editHallSelect');
     let hallName = '';
@@ -997,13 +985,8 @@ function handleEditBookingSubmit(e) {
 
     const payload = {
         bookingId: parseInt(id, 10),
-<<<<<<< HEAD
         customerName: sanitizeCustomerName(document.getElementById('editCustomerName').value),
-=======
-        customerName: document.getElementById('editCustomerName').value.trim(),
->>>>>>> 182f76f1f22686e8e3fca7fa77cc9da30a7f1576
         hallName: hallName,
->>>>>>> 27be47d282a03cbb245767bb41c633d32def5861
         eventDate: document.getElementById('editEventDate').value,
         hallCapacity: parseInt(document.getElementById('editHallCapacity').value, 10),
         rentAmount: parseFloat(document.getElementById('editRentAmount').value),
@@ -1041,12 +1024,4 @@ function escapeHtml(str) {
 
 function escapeJsString(str) {
     return str ? str.replace(/'/g, "\\'") : '';
-<<<<<<< HEAD
 }
-=======
-<<<<<<< HEAD
-}
-=======
-}
->>>>>>> 182f76f1f22686e8e3fca7fa77cc9da30a7f1576
->>>>>>> 27be47d282a03cbb245767bb41c633d32def5861
