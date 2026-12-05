@@ -1,5 +1,8 @@
+<<<<<<< HEAD
 
 <<<<<<< HEAD
+=======
+>>>>>>> 27be47d282a03cbb245767bb41c633d32def5861
 # Marriage Hall Booking Management System
 
 A full-stack, enterprise-grade college mini-project built with **Java 17**, **Spring Boot 3**, **Spring Data JPA**, **Hibernate**, **MySQL**, and a responsive **Bootstrap 5 & Vanilla JavaScript** frontend.
@@ -341,11 +344,24 @@ Once the server starts on port `8080`, open your web browser:
 - **Web Dashboard:** [http://localhost:8080/](http://localhost:8080/)
 - **REST API Base URL:** [http://localhost:8080/api/v1/hall-bookings](http://localhost:8080/api/v1/hall-bookings)
 
+<<<<<<< HEAD
 
 Live Railway Deployment
 Web Dashboard: https://springbootmarriagebookingmanagementsystem-production-94c8e33e.up.railway.app/
 REST API: https://springbootmarriagebookingmanagementsystem-production-94c8e33e.up.railway.app/api/v1/hall-bookings
 ---
+=======
+---
+<<<<<<< HEAD
+=======
+## 🚀 Live Deployment
+
+- **Live Application:** https://springbootmarriagebookingmanagementsystem-production-94c8e33e.up.railway.app/
+- **Backend REST API:** https://springbootmarriagebookingmanagementsystem-production-94c8e33e.up.railway.app/api/v1/hall-bookings
+- **Deployment Platform:** Railway
+- **Database:** MySQL
+>>>>>>> 182f76f1f22686e8e3fca7fa77cc9da30a7f1576
+>>>>>>> 27be47d282a03cbb245767bb41c633d32def5861
 
 ## 11. Testing Instructions
 
@@ -416,6 +432,7 @@ curl -X GET "http://localhost:8080/api/v1/hall-bookings/reports/status?status=CO
 | **Quick Presets** | Click "Next 30 Days" or "500+ Guests" buttons | Table instantly updates via Spring Data derived queries. |
 | **Edit Booking** | Click yellow pencil icon, modify status or rent, click update | Modal prefilled, updates saved to MySQL, table reflects changes. |
 | **Delete Booking** | Click red trash icon, review confirmation modal, click Delete | HTTP 204 received, record removed from database, dashboard counters update. |
+<<<<<<< HEAD
 =======
 # spring_boot_marriage_booking_management_system
 >>>>>>> bbd16a02a941a1cc705b5fb1099ee1a060db5608
@@ -429,3 +446,5 @@ curl -X GET "http://localhost:8080/api/v1/hall-bookings/reports/status?status=CO
 
 <img width="1316" height="686" alt="dashboard" src="https://github.com/user-attachments/assets/4a6b0947-7834-47dd-8d2a-f62032ca13f6" />
 
+=======
+>>>>>>> 27be47d282a03cbb245767bb41c633d32def5861

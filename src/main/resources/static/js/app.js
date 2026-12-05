@@ -23,6 +23,23 @@ const INITIAL_FALLBACK_DATA = [
     { bookingId: 10, customerName: "Divya Nair", hallName: "Lotus Grand Residency Hall", eventDate: "2027-04-20", hallCapacity: 300, rentAmount: 55000.00, bookingStatus: "CANCELLED" }
 ];
 
+<<<<<<< HEAD
+=======
+// Predefined marriage halls with default capacity and rent for auto-suggestion
+const MARRIAGE_HALLS = [
+    { name: "Grand Palace Convention Center", capacity: 800, rent: 125000.00 },
+    { name: "Royal Orchid Banquet Hall", capacity: 350, rent: 65000.00 },
+    { name: "Shree Krishna Kalyana Mandapam", capacity: 1200, rent: 180000.00 },
+    { name: "Mayura Grand Convention Hall", capacity: 450, rent: 85000.00 },
+    { name: "Golden Leaf Luxury Banquets", capacity: 600, rent: 110000.00 },
+    { name: "Emerald Gardens Marriage Hall", capacity: 250, rent: 48000.00 },
+    { name: "Sapphire Heritage Mandap", capacity: 500, rent: 95000.00 },
+    { name: "Venkateshwara Kalyana Mandapam", capacity: 1000, rent: 150000.00 },
+    { name: "Kohinoor Ballroom & Banquets", capacity: 700, rent: 130000.00 },
+    { name: "Lotus Grand Residency Hall", capacity: 300, rent: 55000.00 }
+];
+
+>>>>>>> 27be47d282a03cbb245767bb41c633d32def5861
 let currentBookingsCache = [...INITIAL_FALLBACK_DATA];
 let isBackendLive = false;
 
@@ -58,6 +75,13 @@ document.addEventListener('DOMContentLoaded', () => {
     if (toastEl) toastInstance = new bootstrap.Toast(toastEl, { delay: 4000 });
 
     setupDatePickers();
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+    setupCustomerNameValidation();
+=======
+>>>>>>> 182f76f1f22686e8e3fca7fa77cc9da30a7f1576
+>>>>>>> 27be47d282a03cbb245767bb41c633d32def5861
 
     // Check hash route or default to API guide (matching user's reference view)
     const hash = window.location.hash.replace('#', '');
@@ -311,6 +335,62 @@ async function executeLiveApiRequest() {
 }
 
 // =============================================================================
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+// Customer Name Validation (letters A-Z / a-z only, real-time + paste)
+// =============================================================================
+const NON_LETTER_REGEX = /[^A-Za-z]/g;   // anything that is NOT an English letter
+
+function sanitizeCustomerName(value) {
+    return (value || '').replace(NON_LETTER_REGEX, '');
+}
+
+function setupCustomerNameValidation() {
+    ['addCustomerName', 'editCustomerName'].forEach(id => {
+        const input = document.getElementById(id);
+        if (!input) return;
+
+        // Typing, autofill, drag-and-drop, undo/redo, mobile keyboards
+        input.addEventListener('input', () => {
+            // Don't interfere while an IME composition is still in progress
+            if (input.isComposing) return;
+            const cleaned = sanitizeCustomerName(input.value);
+            if (cleaned === input.value) return;
+
+            // Keep the caret where the user was typing
+            const caret = input.selectionStart ?? input.value.length;
+            const caretClean = sanitizeCustomerName(input.value.slice(0, caret)).length;
+            input.value = cleaned;
+            input.setSelectionRange(caretClean, caretClean);
+        });
+
+        // Finish IME composition (e.g. non-English keyboards) then clean
+        input.addEventListener('compositionend', () => {
+            input.value = sanitizeCustomerName(input.value);
+        });
+
+        // Paste: insert only the valid letters at the cursor position
+        input.addEventListener('paste', (e) => {
+            e.preventDefault();
+            const text = (e.clipboardData || window.clipboardData).getData('text');
+            let clean = sanitizeCustomerName(text);
+
+            const start = input.selectionStart;
+            const end = input.selectionEnd;
+            const max = input.maxLength > 0 ? input.maxLength : Infinity;
+            const room = max - (input.value.length - (end - start));
+            clean = clean.slice(0, Math.max(room, 0));
+
+            input.setRangeText(clean, start, end, 'end');
+        });
+    });
+}
+
+// =============================================================================
+=======
+>>>>>>> 182f76f1f22686e8e3fca7fa77cc9da30a7f1576
+>>>>>>> 27be47d282a03cbb245767bb41c633d32def5861
 // Date & CRUD Operations
 // =============================================================================
 function setupDatePickers() {
@@ -626,8 +706,31 @@ function handleGlobalSearch(event) {
     }, 300);
 }
 
+<<<<<<< HEAD
 function resetFilters() {
     document.getElementById('globalSearchInput').value = '';
+=======
+function filterByHall() {
+    const hall = document.getElementById('filterHallSelect').value;
+    if (!hall) {
+        loadBookings();
+        return;
+    }
+
+    if (!isBackendLive) {
+        const data = currentBookingsCache.filter(b => (b.hallName || '').toLowerCase().includes(hall.toLowerCase()));
+        renderBookingsTable(data);
+        updateBookingCountBadge(data.length, `Hall: ${hall}`);
+        return;
+    }
+
+    searchBookings(hall);
+}
+
+function resetFilters() {
+    document.getElementById('globalSearchInput').value = '';
+    if (document.getElementById('filterHallSelect')) document.getElementById('filterHallSelect').value = '';
+>>>>>>> 27be47d282a03cbb245767bb41c633d32def5861
     document.getElementById('filterStatusSelect').value = '';
     document.getElementById('filterMinCapacity').value = '';
     document.getElementById('filterStartDate').value = '';
@@ -635,6 +738,42 @@ function resetFilters() {
     loadBookings();
 }
 
+<<<<<<< HEAD
+=======
+// Hall Select Change Handler (Supports Predefined Presets & "Other")
+function handleHallSelectChange(mode) {
+    const isAdd = mode === 'add';
+    const select = document.getElementById(isAdd ? 'addHallSelect' : 'editHallSelect');
+    const container = document.getElementById(isAdd ? 'addCustomHallContainer' : 'editCustomHallContainer');
+    const customInput = document.getElementById(isAdd ? 'addCustomHallName' : 'editCustomHallName');
+    const capacityInput = document.getElementById(isAdd ? 'addHallCapacity' : 'editHallCapacity');
+    const rentInput = document.getElementById(isAdd ? 'addRentAmount' : 'editRentAmount');
+
+    if (!select) return;
+
+    if (select.value === 'OTHER') {
+        container.classList.remove('d-none');
+        customInput.required = true;
+        customInput.focus();
+        if (isAdd) {
+            capacityInput.value = '';
+            rentInput.value = '';
+        }
+    } else {
+        container.classList.add('d-none');
+        customInput.required = false;
+        customInput.value = '';
+
+        // Auto-populate default capacity and rent for this hall
+        const matched = MARRIAGE_HALLS.find(h => h.name.toLowerCase() === select.value.toLowerCase());
+        if (matched) {
+            capacityInput.value = matched.capacity;
+            rentInput.value = matched.rent;
+        }
+    }
+}
+
+>>>>>>> 27be47d282a03cbb245767bb41c633d32def5861
 // Table rendering
 function renderBookingsTable(bookings) {
     const tbody = document.getElementById('bookingsTableBody');
@@ -730,15 +869,57 @@ function updateSummaryUI(total, confirmed, pending, cancelled) {
 function openAddModal() {
     document.getElementById('addBookingForm').reset();
     document.getElementById('addModalError').classList.add('d-none');
+<<<<<<< HEAD
+=======
+
+    // Reset hall dropdown & custom container
+    const hallSelect = document.getElementById('addHallSelect');
+    if (hallSelect) hallSelect.value = '';
+    const customContainer = document.getElementById('addCustomHallContainer');
+    if (customContainer) customContainer.classList.add('d-none');
+    const customInput = document.getElementById('addCustomHallName');
+    if (customInput) {
+        customInput.value = '';
+        customInput.required = false;
+    }
+
+>>>>>>> 27be47d282a03cbb245767bb41c633d32def5861
     setupDatePickers();
     if (addModalInstance) addModalInstance.show();
 }
 
 function handleAddBookingSubmit(e) {
     e.preventDefault();
+<<<<<<< HEAD
     const payload = {
         customerName: document.getElementById('addCustomerName').value.trim(),
         hallName: document.getElementById('addHallName').value.trim(),
+=======
+
+    const hallSelect = document.getElementById('addHallSelect');
+    let hallName = '';
+    if (hallSelect && hallSelect.value === 'OTHER') {
+        hallName = document.getElementById('addCustomHallName').value.trim();
+        if (!hallName) {
+            showToast('warning', 'Please enter the custom hall name.');
+            return;
+        }
+    } else if (hallSelect) {
+        hallName = (hallSelect.value || '').trim();
+        if (!hallName) {
+            showToast('warning', 'Please select a marriage hall from the dropdown.');
+            return;
+        }
+    }
+
+    const payload = {
+<<<<<<< HEAD
+        customerName: sanitizeCustomerName(document.getElementById('addCustomerName').value),
+=======
+        customerName: document.getElementById('addCustomerName').value.trim(),
+>>>>>>> 182f76f1f22686e8e3fca7fa77cc9da30a7f1576
+        hallName: hallName,
+>>>>>>> 27be47d282a03cbb245767bb41c633d32def5861
         eventDate: document.getElementById('addEventDate').value,
         hallCapacity: parseInt(document.getElementById('addHallCapacity').value, 10),
         rentAmount: parseFloat(document.getElementById('addRentAmount').value),
@@ -752,7 +933,34 @@ async function openEditModal(id) {
     if (!b) return;
     document.getElementById('editBookingId').value = b.bookingId;
     document.getElementById('editCustomerName').value = b.customerName;
+<<<<<<< HEAD
     document.getElementById('editHallName').value = b.hallName;
+=======
+
+    // Set Hall dropdown & "Other" field
+    const hallSelect = document.getElementById('editHallSelect');
+    const customContainer = document.getElementById('editCustomHallContainer');
+    const customInput = document.getElementById('editCustomHallName');
+    const existingHall = (b.hallName || '').trim();
+    const matched = MARRIAGE_HALLS.find(h => h.name.toLowerCase() === existingHall.toLowerCase());
+
+    if (matched && hallSelect) {
+        hallSelect.value = matched.name;
+        if (customContainer) customContainer.classList.add('d-none');
+        if (customInput) {
+            customInput.required = false;
+            customInput.value = '';
+        }
+    } else if (hallSelect) {
+        hallSelect.value = 'OTHER';
+        if (customContainer) customContainer.classList.remove('d-none');
+        if (customInput) {
+            customInput.required = true;
+            customInput.value = existingHall;
+        }
+    }
+
+>>>>>>> 27be47d282a03cbb245767bb41c633d32def5861
     document.getElementById('editEventDate').value = b.eventDate;
     document.getElementById('editHallCapacity').value = b.hallCapacity;
     document.getElementById('editRentAmount').value = b.rentAmount;
@@ -764,10 +972,38 @@ async function openEditModal(id) {
 function handleEditBookingSubmit(e) {
     e.preventDefault();
     const id = document.getElementById('editBookingId').value;
+<<<<<<< HEAD
     const payload = {
         bookingId: parseInt(id, 10),
         customerName: document.getElementById('editCustomerName').value.trim(),
         hallName: document.getElementById('editHallName').value.trim(),
+=======
+
+    const hallSelect = document.getElementById('editHallSelect');
+    let hallName = '';
+    if (hallSelect && hallSelect.value === 'OTHER') {
+        hallName = document.getElementById('editCustomHallName').value.trim();
+        if (!hallName) {
+            showToast('warning', 'Please enter the custom hall name.');
+            return;
+        }
+    } else if (hallSelect) {
+        hallName = (hallSelect.value || '').trim();
+        if (!hallName) {
+            showToast('warning', 'Please select a marriage hall from the dropdown.');
+            return;
+        }
+    }
+
+    const payload = {
+        bookingId: parseInt(id, 10),
+<<<<<<< HEAD
+        customerName: sanitizeCustomerName(document.getElementById('editCustomerName').value),
+=======
+        customerName: document.getElementById('editCustomerName').value.trim(),
+>>>>>>> 182f76f1f22686e8e3fca7fa77cc9da30a7f1576
+        hallName: hallName,
+>>>>>>> 27be47d282a03cbb245767bb41c633d32def5861
         eventDate: document.getElementById('editEventDate').value,
         hallCapacity: parseInt(document.getElementById('editHallCapacity').value, 10),
         rentAmount: parseFloat(document.getElementById('editRentAmount').value),
@@ -805,4 +1041,12 @@ function escapeHtml(str) {
 
 function escapeJsString(str) {
     return str ? str.replace(/'/g, "\\'") : '';
+<<<<<<< HEAD
 }
+=======
+<<<<<<< HEAD
+}
+=======
+}
+>>>>>>> 182f76f1f22686e8e3fca7fa77cc9da30a7f1576
+>>>>>>> 27be47d282a03cbb245767bb41c633d32def5861
