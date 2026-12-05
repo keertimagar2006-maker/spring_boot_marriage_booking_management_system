@@ -7,7 +7,7 @@
 
 const API_BASE_URL = (window.location.protocol === 'file:')
     ? 'http://localhost:8080/api/v1/hall-bookings'
-    : 'https://springbootmarriagebookingmanagementsystem-production-9411fc6a.up.railway.app/api/v1/hall-bookings';
+    : '/api/v1/hall-bookings';
 
 // Fallback preview data (for offline preview)
 const INITIAL_FALLBACK_DATA = [
@@ -1024,4 +1024,4 @@ function escapeHtml(str) {
 
 function escapeJsString(str) {
     return str ? str.replace(/'/g, "\\'") : '';
-}
+            }
